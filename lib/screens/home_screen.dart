@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../main.dart';
 import '../models/pokemon.dart';
 import '../services/favorites_service.dart';
 import '../services/poke_api_service.dart';
@@ -105,6 +106,21 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text('Pokédex Ecotec'),
         actions: [
+          ValueListenableBuilder<bool>(
+            valueListenable: themeNotifier,
+            builder: (context, isDark, _) {
+              return Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(isDark ? Icons.dark_mode : Icons.light_mode, size: 18),
+                  Switch(
+                    value: isDark,
+                    onChanged: (value) => toggleAppTheme(value),
+                  ),
+                ],
+              );
+            },
+          ),
           IconButton(
             tooltip: _onlyFavorites ? 'Ver todos' : 'Solo favoritos',
             onPressed: () {
